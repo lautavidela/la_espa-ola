@@ -161,11 +161,11 @@ main > section[id] { scroll-margin-top: calc(var(--header-size) + 1px); }
   background: #ded8ca;
 }
 
-.masses__photo { height: 100%; overflow: hidden; }
+.masses__photo { height: 100%; overflow: hidden; --photo-travel: 4%; --photo-scale: 1.05; }
 .masses__photo img, .pastries__frame img { width: 100%; height: 100%; object-fit: cover; }
 .masses__piece {
   position: absolute;
-  width: 33%;
+  width: 28%;
   right: -2.5%;
   bottom: -5.5%;
   rotate: 8deg;
@@ -542,7 +542,7 @@ html:has(dialog[open]) { overflow: hidden; }
   [data-photo-motion] .film-launch > img {
     transform:
       translateY(calc((var(--scroll-progress, 0.5) - 0.5) * var(--photo-travel, 8%)))
-      scale(calc(1.14 - var(--scroll-progress, 0.5) * 0.05));
+      scale(var(--photo-scale, calc(1.14 - var(--scroll-progress, 0.5) * 0.05)));
   }
 
   [data-photo-motion] .story__archive {

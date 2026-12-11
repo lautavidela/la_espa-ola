@@ -4,25 +4,31 @@ Los archivos fuente aportados para la Etapa 1 están en `.work/references/`. Las
 
 | Recurso servido | Procedencia |
 | --- | --- |
-| `assets/media/isotipo.webp` | Isotipo plateado proporcionado. |
+| `assets/media/isotipo.svg` | Reconstrucción vectorial del isotipo plateado para la cabecera, el pie, la caja, el ícono de la página y el catálogo. Se conserva el original `isotipo.webp`. |
 | `assets/media/bandeja*.webp` | Composición conceptual de portada aprobada, creada en la Etapa 1 a partir de la referencia de masas finas. |
 | `assets/media/editorial/alvear.webp`, `canasta.webp` | Fotografía 4, canasta y vidriera. |
-| `assets/media/editorial/masas-*.webp`, `masa-dorada.webp` | Fotografía 2, surtido, recortes y detalles de masas finas. |
+| `assets/media/editorial/masas-surtidas*.webp`, `masa-dorada*.webp` | Recreaciones de estudio del surtido de la fotografía 2 y del hojaldre en primer plano. |
+| `assets/media/editorial/caja-catalogo*.webp` | Vista conceptual de la caja abierta para el encabezado del catálogo. |
 | `assets/media/editorial/facturas-*.webp` | Fotografías 1 y 3, macro de facturas y vitrina. |
 | `assets/media/editorial/pieza-dorada.webp`, `rollo-azucar.webp` | Fotografías 6 y 5. |
 | `assets/media/editorial/caja*.webp` | Exterior conceptual en CSS y foto conceptual del interior reutilizada de la Etapa 1. |
 | `assets/media/editorial/archivo-familiar.webp` | Fotograma de archivo a los 16,68 s del video original. Se recortó el área de la foto. |
 | `assets/media/editorial/historia-video.webp` | Portada extraída a los 62,36 s del video original. |
 | `assets/media/video/historia-familiar.mp4` | Derivado de 540 × 960 px en H.264 y AAC, con los subtítulos incrustados. Conserva el relato y el cierre del original. |
-| `assets/media/catalogo/tortas-vitrina.webp` | Fotograma de la vitrina real a los 8,18 s. |
-| `assets/media/catalogo/*.webp` | Recortes de las fotos aportadas y las cinco muestras de ImageGen que se detallan abajo. La procedencia por ficha está en [los datos del catálogo](../assets/data/catalog.js). |
+| `assets/media/catalogo/*.webp` | Las 26 imágenes principales son ilustraciones de producto creadas con ImageGen. La torta rectangular toma como referencia la vitrina del video a los 8,18 s. Ver [las indicaciones de generación](fotografia.md) y [los datos de cada ficha](../assets/data/catalog.js). |
 | `assets/media/catalogo/miniaturas/` y derivados con ancho en el nombre | Versiones reducidas para pantallas chicas. Conservan el XMP de la toma o el prompt de origen. |
 
 El video original aportado pesa 9,99 MB y dura 65,2 segundos. El derivado servido pesa 6,28 MB. La compilación copia el derivado y conserva el original en el proyecto. La sección usa el video institucional como fuente y el contenido promocional de la publicación queda fuera de la interfaz.
 
-## Muestras creadas para esta etapa
+## Serie de estudio del catálogo
 
-Se usó ImageGen integrado para generar dos imágenes de origen. Los derivados de la primera son `torta-estudio.webp`, `torta-estudio-640.webp` y `torta-oscura.webp`. Los recortes de la segunda son `torta-clara.webp`, `tarta-oscura.webp`, `trenza.webp` y `panecillos.webp`. Los archivos están en `assets/media/editorial/` y `assets/media/catalogo/`. Cada WebP nuevo contiene su origen o prompt en XMP.
+Las fichas muestran piezas completas sobre un fondo marfil. Las imágenes individuales tienen proporción 4:3 y la bandeja principal tiene proporción 5:2. Cada una cuenta con una miniatura. El navegador elige el archivo según el ancho disponible y la densidad de píxeles. La galería de cada ficha abre la versión grande y respeta la proporción de origen.
+
+La foto secundaria de la medialuna y la del glaseado con centro rojo provienen de las referencias originales. Las otras vistas adicionales son ilustrativas. Los productos, las decoraciones y las cantidades representadas necesitan validación de la confitería. Los archivos originales se conservan. Los recortes anteriores del catálogo están también disponibles en el historial de Git.
+
+## Referencias de la primera versión
+
+Las dos imágenes de origen se usaron como referencia para la nueva serie. La primera también se mantiene en la sección de tortas de la portada y como vista adicional en la ficha de la torta oscura.
 
 ### Torta de estudio
 

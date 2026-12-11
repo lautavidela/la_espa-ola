@@ -96,7 +96,6 @@ function renderFilters({ category, query }) {
   for (const { product, card, text } of searchable) {
     const show = inCategory(product, category) && terms.every((term) => text.includes(term));
     card.hidden = !show;
-    card.toggleAttribute('data-lead', show && !terms.length && product.id === 'surtido');
     if (show) visible += 1;
   }
 
@@ -192,13 +191,15 @@ if (typeof dialog.showModal === 'function') {
   const pesos = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' });
   let opener;
 
-  function setPhoto(image) {
+  function setPhoto(image, verified) {
     detail.photo.src = image.src;
     detail.photo.alt = image.alt;
+    const origin = image.kind === 'illustrative' ? 'Imagen ilustrativa recreada con IA.' : 'Foto de referencia de La Española.';
+    detail.source.textContent = verified ? origin : origin + ' Ficha sujeta a validación.';
   }
 
-  function renderGallery(images) {
-    setPhoto(images[0]);
+  function renderGallery(images, verified) {
+    setPhoto(images[0], verified);
     detail.thumbs.replaceChildren();
     detail.thumbs.hidden = images.length < 2;
     if (images.length < 2) return;
@@ -215,7 +216,7 @@ if (typeof dialog.showModal === 'function') {
       thumb.height = 62;
       choice.append(thumb);
       choice.addEventListener('click', () => {
-        setPhoto(image);
+        setPhoto(image, verified);
         for (const option of detail.thumbs.children) option.setAttribute('aria-pressed', String(option === choice));
       });
       detail.thumbs.append(choice);
@@ -232,14 +233,11 @@ if (typeof dialog.showModal === 'function') {
     detail.name.textContent = product.name;
     detail.description.textContent = product.description;
     const verified = product.validation === 'verificado';
-    detail.source.textContent = product.image.kind === 'illustrative'
-      ? 'Imagen ilustrativa. Ficha sujeta a validación.'
-      : verified ? product.image.source : 'Foto de referencia. Ficha sujeta a validación.';
     const amount = product.price?.amount;
     setOptional(detail.price, verified && Number.isFinite(amount) && amount >= 0 ? pesos.format(amount) : '');
     setOptional(detail.availability, verified ? product.availability?.label : '');
     setOptional(detail.sale, verified ? product.sale?.label : '');
-    renderGallery([product.image, ...product.additionalImages]);
+    renderGallery([product.image, ...product.additionalImages], verified);
     dialog.showModal();
     dialog.scrollTop = 0;
     opener = summary;

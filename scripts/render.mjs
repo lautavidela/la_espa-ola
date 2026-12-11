@@ -75,22 +75,20 @@ const categoryLinks = categories.map(({ id, label }) =>
   `<a href="${catalog}${id ? '?categoria=' + encodeURIComponent(id) : ''}" data-category="${escape(id)}"${id ? '' : ' aria-current="true"'}>${escape(label)}</a>`
 ).join('\n');
 
-const productCards = products.map((product, index) => {
+const productCards = products.map((product) => {
   const { id, image, name, description } = product;
-  return `<article class="product-card" data-product-card="${escape(id)}"${index ? '' : ' data-lead'}>
+  const { wide, width, height, thumbnailWidth } = image;
+  const sizes = wide ? '(max-width: 850px) 90vw, min(60vw, 54rem)' : '(max-width: 850px) 44vw, min(29vw, 26rem)';
+  return `<article class="product-card" data-product-card="${escape(id)}"${wide ? ' data-lead' : ''}>
     <details>
       <summary class="product-card__summary" aria-label="Ver ficha de ${escape(name)}">
         <span class="product-card__image">
-          <picture>
-            ${image.thumbnail ? `<source media="(max-width: 680px)" srcset="${escape(image.thumbnail)}">` : ''}
-            <img src="${escape(image.src)}" width="640" height="480" alt="" loading="lazy" decoding="async">
-          </picture>
+          <img src="${escape(image.src)}" srcset="${escape(image.thumbnail)} ${thumbnailWidth}w, ${escape(image.src)} ${width}w" sizes="${sizes}" width="${width}" height="${height}" alt="" loading="lazy" decoding="async">
         </span>
         <span class="product-card__label">
           <span class="product-card__name">${escape(name)}</span>
           ${arrow}
         </span>
-        ${image.kind === 'illustrative' ? '<span class="product-card__note">Imagen ilustrativa</span>' : ''}
       </summary>
       <div class="product-card__inline">
         <p>${escape(description)}</p>

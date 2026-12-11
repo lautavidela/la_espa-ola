@@ -14,7 +14,7 @@ const references = [
     slug: 'surtido', name: 'Surtido de masas finas', category: 'masas-finas', featured: true, photo: 2,
     description: 'Una bandeja con alfajorcitos, piezas doradas y bocados con coberturas claras y oscuras.',
     tags: ['bandeja', 'surtido', 'alfajorcitos', 'chocolate', 'compartir'],
-    more: [{ src: '/assets/media/editorial/masas-detalle.webp', alt: 'Detalle de las coberturas y del enrollado del surtido' }],
+    more: [{ src: '/assets/media/editorial/masas-surtidas.webp', alt: 'Otra vista ilustrativa del surtido en una bandeja de papel' }],
   },
   {
     slug: 'alfajorcito', name: 'Alfajorcito espolvoreado', category: 'masas-finas', featured: true, photo: 2,
@@ -75,7 +75,7 @@ const references = [
     slug: 'glaseada-roja', name: 'Factura glaseada con centro rojo', category: 'facturas', photo: 1,
     description: 'Hojaldre dorado con un centro rojo y líneas claras de glaseado.',
     tags: ['glaseado', 'decoración frutal', 'hojaldre', 'centro rojo'],
-    more: [{ src: '/assets/media/editorial/facturas-macro.webp', alt: 'Vista extendida de las facturas con glaseado y centro rojo' }],
+    more: [{ src: '/assets/media/editorial/facturas-macro.webp', kind: 'reference', alt: 'Detalle del glaseado y del centro rojo en la foto original' }],
   },
   {
     slug: 'factura-nevada', name: 'Factura espolvoreada', category: 'facturas', photo: 3,
@@ -101,7 +101,7 @@ const references = [
     slug: 'medialuna', name: 'Medialuna dorada', category: 'medialunas', related: ['facturas'], featured: true, photo: 4,
     description: 'La medialuna de la canasta de La Española, con sus pliegues dorados a la vista.',
     tags: ['medialunas', 'hojaldre', 'clásico', 'facturas'],
-    more: [{ src: '/assets/media/editorial/canasta.webp', alt: 'Medialuna y facturas en la canasta de La Española' }],
+    more: [{ src: '/assets/media/editorial/canasta.webp', kind: 'reference', alt: 'Medialuna y facturas en la canasta de La Española' }],
   },
   {
     slug: 'bollo', name: 'Bollo relleno', category: 'pasteleria', photo: 5,
@@ -115,7 +115,7 @@ const references = [
   },
   {
     slug: 'tortas-vitrina', name: 'Tortas de vitrina', category: 'tortas', photo: 'video',
-    description: 'Una vista de las tortas en la confitería, tomada del video institucional.',
+    description: 'Torta rectangular de cobertura clara con pequeños detalles de chocolate y fruta, inspirada en las tortas de la vitrina.',
     tags: ['torta', 'celebración', 'vitrina', 'pastelería'],
   },
   {
@@ -153,13 +153,20 @@ export const products = references.map(({ photo, more = [], ...product }, positi
   featured: product.featured ?? false,
   validation: 'por-validar',
   image: {
+    ...imageSizes(product.slug),
     src: '/assets/media/catalogo/' + product.slug + '.webp',
     thumbnail: '/assets/media/catalogo/miniaturas/' + product.slug + '.webp',
     alt: product.name,
-    kind: photo === 'concepto' ? 'illustrative' : 'reference',
-    source: photo === 'concepto' ? 'Ilustración gastronómica creada con ImageGen'
-      : photo === 'video' ? 'Video institucional de Confitería La Española'
-        : 'Fotografía aportada por el usuario, referencia ' + photo,
+    kind: 'illustrative',
+    source: photo === 'concepto' ? 'Composición ilustrativa creada con IA.'
+      : photo === 'video' ? 'Recreación con IA basada en la vitrina del video institucional.'
+        : 'Recreación con IA basada en la fotografía de referencia ' + photo + '.',
   },
-  additionalImages: more,
+  additionalImages: more.map(image => ({ kind: 'illustrative', ...image })),
 }));
+
+function imageSizes(slug) {
+  if (slug === 'surtido') return { width: 1800, height: 720, thumbnailWidth: 900, wide: true };
+  if (slug === 'facturas-surtidas') return { width: 1040, height: 780, thumbnailWidth: 400 };
+  return { width: 716, height: 537, thumbnailWidth: 400 };
+}

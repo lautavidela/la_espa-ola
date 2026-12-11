@@ -3,7 +3,7 @@ export const business = {
   city: 'General Alvear',
   province: 'Mendoza',
   country: 'Argentina',
-  mark: '/assets/media/isotipo.webp',
+  mark: '/assets/media/isotipo.svg',
   links: {
     home: '/',
     catalog: '/catalogo',

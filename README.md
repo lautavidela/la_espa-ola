@@ -46,6 +46,7 @@ Para probar la compilación sin publicar, ejecutá `npx wrangler deploy --dry-ru
 - [business.js](assets/data/business.js) contiene la historia, los horarios de 2026, la marca, el video y los enlaces a Google Maps e Instagram.
 - [catalog.js](assets/data/catalog.js) contiene categorías, slugs, orden, etiquetas, descripciones, fotos, procedencia, destacados y estado editorial. Para una ficha verificada, el detalle admite `price.amount` en ARS, `availability.label` y `sale.label`. Los campos se muestran al marcar `validation` como `verificado` y aportar el valor.
 - [Recursos y procedencia](documentacion/recursos.md) identifica los originales, los derivados WebP, los fotogramas y los recursos ilustrativos.
+- [Fotografía del catálogo](documentacion/fotografia.md) registra la serie ilustrativa de estudio y los archivos correspondientes a cada producto.
 
 ## Validación comercial
 
