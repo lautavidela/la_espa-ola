@@ -3,3 +3,4 @@
 /.impeccable/review/
 /dist/
 /node_modules/
+/.wrangler/

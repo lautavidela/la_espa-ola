@@ -23,7 +23,15 @@ En PowerShell podés usar `npm.cmd`. Abrí el sitio desde el servidor local para
 | `/catalogo?categoria=masas-finas` | Catálogo filtrado por especialidad. También admite `facturas`, `medialunas`, `tortas`, `pasteleria`, `panaderia` y `destacados`. |
 | `/catalogo?q=alfajor` | Búsqueda compartible. Se puede combinar con `categoria`. |
 
-La carpeta `dist/` contiene `index.html`, `catalogo.html` y los recursos estáticos. Cloudflare Pages admite la ruta limpia `/catalogo` para `catalogo.html`. Ambas páginas indican `noindex, nofollow` y el export incluye la cabecera `X-Robots-Tag`. Para una revisión privada, el alojamiento elegido debe controlar el acceso. [Documentación de Cloudflare Pages](https://developers.cloudflare.com/pages/configuration/serving-pages/)
+## Publicación en Cloudflare Workers
+
+El Worker `laespanola` usa `wrangler.jsonc`. Al ejecutar `npx wrangler deploy`, Wrangler corre `npm run build` y publica solo `dist/`. La compilación reemplaza los marcadores de las plantillas, incluido `{{brand}}`, con el contenido del sitio. La ruta `/catalogo` sirve `dist/catalogo.html`.
+
+En **Settings → Build** del Worker conectado a GitHub, usá la raíz del repositorio, la rama `main` y el comando de despliegue `npx wrangler deploy`. El comando de compilación del panel puede quedar vacío porque ya está en `wrangler.jsonc`. Quitá cualquier opción `--assets .` o `--assets ./` que apunte a las plantillas de la raíz.
+
+Para probar la compilación sin publicar, ejecutá `npx wrangler deploy --dry-run`. Verificá que lea los archivos de `dist/`. Ambas páginas indican `noindex, nofollow` y la compilación incluye la cabecera `X-Robots-Tag`. Para una revisión privada, el alojamiento debe controlar el acceso.
+
+[Configuración de Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) · [Archivos estáticos de Workers](https://developers.cloudflare.com/workers/static-assets/binding/)
 
 ## Componentes
 
