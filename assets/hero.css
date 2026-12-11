@@ -1,0 +1,222 @@
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('type/barlow-condensed-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+main { display: grid; }
+
+.hero {
+  display: grid;
+  min-height: calc(100svh - var(--header-size));
+  overflow: clip;
+}
+
+.hero__shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+}
+
+.poster__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+}
+
+.poster__stage {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(27rem, 61vh, 40rem);
+  container-type: inline-size;
+}
+
+.poster__title {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: clamp(1.75rem, 5.4vh, 3.4rem);
+  padding-block-start: clamp(1.5rem, 3.6vh, 2.6rem);
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-weight: 700;
+  font-size: min(12.6cqw, 10.4rem);
+  line-height: 0.77;
+  letter-spacing: -0.022em;
+  text-transform: uppercase;
+}
+
+.poster__title-second { font-size: min(16.8cqw, 14rem); }
+
+@supports (background-clip: text) {
+  .poster__title-second {
+    align-self: stretch;
+    /* La línea más alta incluye la tilde de la Ñ. */
+    line-height: 1.05;
+    margin-block-start: -0.14em;
+    color: transparent;
+    background-image:
+      linear-gradient(110deg, transparent 36%, #efedeea3 51%, transparent 65%),
+      linear-gradient(151deg, #a8a5a7 5%, #b4b2b3 26%, #b9b7b8 41%, #c2c0c1 56%, #d4d2d3 70%, #e2e0e1 87%, #b9b7b8 100%);
+    background-size: 155% 100%, 100% 100%;
+    background-position: calc(76% - 2.5 * var(--pointer-x, 0px)) center, center;
+    background-clip: text;
+    -webkit-text-stroke: clamp(0.8px, 0.007em, 1.5px) #7c797b;
+    filter:
+      drop-shadow(-0.005em -0.009em 0 #ebe9ea)
+      drop-shadow(0.008em 0.018em 0.012em #49454858);
+    transition: background-position 290ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.poster__objects {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.poster__piece {
+  position: absolute;
+  translate: var(--pointer-x, 0px) var(--pointer-y, 0px);
+  transition: translate 290ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.poster__piece img { width: 100%; }
+
+.poster__piece--tray {
+  width: min(53%, 45rem, 72svh);
+  right: 0;
+  bottom: 1.2rem;
+  filter: drop-shadow(0.6rem 1.1rem 1.05rem #48392938);
+}
+
+.poster__copy {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  gap: 0.9rem 1.5rem;
+  padding-block: 1.2rem clamp(1.2rem, 3vh, 2rem);
+  border-top: 1px solid var(--line);
+}
+
+.offer {
+  grid-column: 1 / 7;
+  max-width: 40ch;
+  font-size: clamp(0.99rem, 1.34vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.offer strong { color: var(--ink); font-weight: 700; }
+
+.actions {
+  grid-column: 7 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem clamp(0.85rem, 2.2vw, 1.65rem);
+}
+
+.btn, .route {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.89rem;
+  font-weight: 650;
+  line-height: 1.15;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn {
+  min-height: 3.3rem;
+  border: 1px solid var(--action);
+  padding-inline: 1.05rem 0.9rem;
+  gap: 1.12rem;
+  color: var(--action-ink);
+  background: var(--action);
+}
+
+.btn svg { width: 1rem; height: 1rem; }
+.route { min-height: 2.75rem; }
+.route svg { width: 0.95rem; height: 0.95rem; color: var(--accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .m-enter .poster__piece img { animation: place-object 830ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both; }
+}
+
+@keyframes place-object {
+  from { opacity: 0.58; transform: translate3d(0, 1.5rem, 0) scale(0.9); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster__piece { translate: none; transition: none; }
+  .poster__title-second { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .poster__title-second {
+    color: CanvasText;
+    background: none;
+    -webkit-text-stroke: 0;
+    filter: none;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 700px) {
+  .poster__stage { min-height: 24rem; }
+  .poster__title {
+    padding-block-start: 1.6rem;
+    font-size: min(12.6cqw, 22svh);
+  }
+  .poster__title-second { font-size: min(16.8cqw, 30svh); }
+  .poster__piece--tray { width: min(53%, 69svh); }
+}
+
+@media (max-width: 900px) {
+  .poster__stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    align-content: center;
+    gap: clamp(0.3rem, 2.2svh, 1.5rem);
+    padding-block: clamp(1.5rem, 4svh, 2.7rem) 1.15rem;
+  }
+
+  .poster__title {
+    padding-block-start: 0;
+    gap: clamp(1.2rem, 4.2vw, 2.55rem);
+    font-size: 13cqw;
+  }
+
+  .poster__title-second { font-size: 22cqw; }
+
+  .poster__objects {
+    position: relative;
+    inset: auto;
+    justify-self: center;
+    width: min(100%, 41rem);
+    aspect-ratio: 3 / 2;
+  }
+
+  .poster__piece--tray { width: 100%; right: 0; bottom: 0; }
+}
+
+@media (max-width: 600px) {
+  .poster__title { align-items: center; gap: 1.15rem; font-size: 12.65cqw; text-align: center; }
+  .poster__copy { grid-template-columns: 1fr; align-items: start; padding-block: 1rem 0.95rem; }
+  .offer, .actions { grid-column: 1; }
+  .actions { gap: 0.18rem; flex-direction: column; align-items: stretch; }
+  .btn { min-height: 3rem; justify-content: space-between; }
+  .route { align-self: center; }
+}

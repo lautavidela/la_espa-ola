@@ -1,0 +1,12 @@
+{
+  "name": "confiteria-la-espanola",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node scripts/site.mjs serve",
+    "build": "node scripts/site.mjs build",
+    "preview": "node scripts/site.mjs preview"
+  }
+}
