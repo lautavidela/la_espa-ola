@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es-AR" data-type="product" data-buttons="arrow" data-motion>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f9f9f7">
+  <meta name="page-type" content="product">
+  <meta name="site-kind" content="other">
+  <title>Catálogo · Confitería La Española</title>
+  <meta name="description" content="Explorá las masas finas, facturas, medialunas, tortas y otras especialidades de la confitería en General Alvear.">
+  <meta property="og:title" content="Catálogo · Confitería La Española">
+  <meta property="og:description" content="Masas finas, facturas y pastelería en General Alvear.">
+  <meta property="og:image" content="/assets/media/editorial/masas-surtidas-600.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/media/isotipo.webp" type="image/webp">
+  <link rel="stylesheet" href="/assets/motion.css">
+  <link rel="stylesheet" href="/assets/base.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/catalog.css">
+  <script src="/assets/catalog.js" type="module"></script>
+</head>
+<body class="catalog-page">
+  <header class="masthead nav">
+    <a class="skip-link" href="#contenido">Ir al contenido</a>
+    <div class="site-header site-header--catalog wrap">
+      {{brand}}
+      <nav class="catalog-header-nav" aria-label="Navegación del catálogo">
+        <a class="header-return m-link m-link--bare" href="/">{{back}} Volver al inicio</a>
+        <a class="header-extra m-link m-link--bare" href="{{instagram}}" target="_blank" rel="noopener noreferrer">Instagram {{arrow}}</a>
+        <a class="header-extra m-link m-link--bare" href="{{maps}}" target="_blank" rel="noopener noreferrer">Cómo llegar {{arrow}}</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="catalog" tabindex="-1">
+    <section class="catalog-intro wrap" aria-labelledby="catalog-titulo">
+      <div class="catalog-intro__copy">
+        <h1 id="catalog-titulo" class="editorial-title">Encontrá tu próximo <span class="poster-type">antojo.</span></h1>
+        <p class="chapter-lead">De nuestras masas finas a las facturas, las medialunas y las tortas.</p>
+        <div class="catalog-intro__links">
+          <a class="header-extra m-link m-link--bare" href="{{instagram}}" target="_blank" rel="noopener noreferrer">Instagram {{arrow}}</a>
+          <a class="header-extra m-link m-link--bare" href="{{maps}}" target="_blank" rel="noopener noreferrer">Cómo llegar {{arrow}}</a>
+        </div>
+      </div>
+      <div class="catalog-intro__photo">
+        <img src="/assets/media/editorial/masas-detalle.webp" srcset="/assets/media/editorial/masas-detalle-600.webp 600w, /assets/media/editorial/masas-detalle.webp 1060w" sizes="(max-width: 680px) 90vw, 48vw" width="1060" height="795" alt="Detalle real de las masas finas de La Española, con coberturas claras y oscuras" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="catalog-browser" aria-labelledby="catalog-results-title">
+      <div class="catalog-controls">
+        <div class="wrap">
+          <form class="catalog-search" action="/catalogo" method="get" role="search">
+            <label for="catalog-query">Buscá un producto</label>
+            <div class="catalog-search__field">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.8"/><path d="m15 15 4.5 4.5"/></svg>
+              <input type="search" id="catalog-query" name="q" placeholder="Por ejemplo, alfajorcitos" autocomplete="off">
+              <button class="catalog-search__clear" type="button" hidden>Limpiar</button>
+            </div>
+          </form>
+          <div class="catalog-category-row">
+            <nav class="catalog-categories" id="catalog-categories" aria-label="Categorías de producto">
+              {{categories}}
+            </nav>
+            <button class="catalog-category-guide" type="button" aria-controls="catalog-categories" aria-label="Ver más categorías" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="wrap catalog-results">
+        <div class="catalog-results__head">
+          <div>
+            <h2 id="catalog-results-title">Todos los productos</h2>
+            <p class="catalog-disclosure">Muestra de catálogo. Nombres, descripciones e imágenes ilustrativas sujetos a validación.</p>
+          </div>
+          <p class="catalog-count" role="status" aria-live="polite">{{product-count}} fichas</p>
+        </div>
+        <noscript><p class="catalog-disclosure">Podés abrir las fichas de abajo. La búsqueda y los filtros usan JavaScript.</p></noscript>
+        <div class="catalog-grid" data-catalog-grid>
+          {{products}}
+        </div>
+        <div class="catalog-empty" hidden>
+          <img src="/assets/media/isotipo.webp" width="133" height="118" alt="">
+          <h3>No encontramos ese antojo.</h3>
+          <p>Probá otra palabra o ampliá la búsqueda a todas las categorías.</p>
+          <a class="route editorial-link m-link m-link--bare" href="/catalogo" data-reset>Ver todos los productos {{arrow}}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="product-dialog" aria-labelledby="product-name" id="producto">
+    <form method="dialog" class="product-dialog__close">
+      <button class="dialog-close" type="submit" aria-label="Cerrar ficha" autofocus>{{close}}</button>
+    </form>
+    <div class="product-dialog__layout">
+      <div class="product-dialog__gallery">
+        <img class="product-dialog__photo" alt="">
+        <div class="product-dialog__thumbs" role="group" aria-label="Fotografías del producto" hidden></div>
+      </div>
+      <div class="product-dialog__copy">
+        <h2 id="product-name"></h2>
+        <p class="product-dialog__category"></p>
+        <p class="product-dialog__description"></p>
+        <p class="product-dialog__price" hidden></p>
+        <p class="product-dialog__availability" hidden></p>
+        <p class="product-dialog__sale" hidden></p>
+        <p class="product-dialog__source"></p>
+        <a class="btn btn--primary" href="{{instagram}}" target="_blank" rel="noopener noreferrer">Consultá en Instagram {{arrow}}</a>
+      </div>
+    </div>
+  </dialog>
+
+  {{footer}}
+</body>
+</html>

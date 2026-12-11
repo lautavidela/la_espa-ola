@@ -8,22 +8,22 @@ web
 
 ## Stack
 
-El encargo delega la arquitectura. La Etapa 1 usa HTML, CSS y JavaScript estáticos, con Node para servir y empaquetar los archivos.
+HTML, CSS y JavaScript estáticos. Node 22 sirve el proyecto local y compila las páginas, los estilos y los recursos para su alojamiento estático.
 
 ## Usuarios
 
-- Quien vive en General Alvear o visita la ciudad y quiere conocer la confitería, sus productos y cómo llegar.
-- El propietario de La Española, que revisa la portada definitiva como base para la futura landing.
+- Quien vive en General Alvear o visita la ciudad y quiere conocer la confitería, explorar los productos y planear su visita.
+- El propietario de La Española, que revisará la demostración comercial y validará las fichas y condiciones de venta.
 
 ## Producto y posicionamiento
 
-Confitería, pastelería y panadería familiar en General Alvear, Mendoza. Las masas finas ocupan el primer plano. Las facturas y las tortas completan la oferta presentada.
+Confitería, pastelería y panadería familiar en General Alvear, Mendoza. Las masas finas ocupan el primer plano. Las facturas, las medialunas y las tortas completan la oferta presentada.
 
-Manuel Pablo Ruiz inició el proyecto familiar a finales de los años 70 en una casa de barrio con un pequeño horno. Pablo Ruiz, su hijo, continúa el oficio familiar. El encargo aporta la historia y los horarios publicados para 2026 como contexto para la futura landing.
+Manuel Pablo Ruiz inició el proyecto familiar a finales de los años 70 en una casa de barrio con un pequeño horno. Pablo Ruiz, su hijo, continuó el oficio. El video institucional y los horarios publicados para 2026 son materiales aportados por el usuario.
 
 ## Alcance y fuentes
 
-- La Etapa 1 queda definida por una sola portada. La elección combina la bandeja de la propuesta «La elegancia tiene sabor» con la tipografía y el movimiento de «Irresistiblemente Española». La portada enlaza al Instagram oficial y al destino de Google Maps que compartió el usuario.
-- El brief aporta las fotografías de producto, el isotipo plateado, la historia publicada por la confitería y su identidad en blanco, plata, negro y dorado champagne.
-- La dirección postal, el teléfono, el catálogo completo y las modalidades de venta quedan pendientes de confirmación.
-- Español argentino, tamaños de texto legibles, acceso por teclado y compatibilidad con la preferencia de movimiento reducido.
+- Landing editorial de nueve secciones. La portada combina el titular «La elegancia tiene sabor» y la bandeja de plata con la tipografía y el movimiento de la propuesta aprobada.
+- Catálogo de demostración consultable y filtrable en `/catalogo`. Las fichas distinguen imágenes de referencia e ilustrativas.
+- La dirección postal, el teléfono, WhatsApp, el catálogo oficial, los precios, la disponibilidad y las modalidades de venta quedan pendientes de confirmación.
+- Español argentino, tamaños legibles, controles táctiles, acceso por teclado y respeto por movimiento reducido.

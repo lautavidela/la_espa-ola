@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#f9f9f7">
   <meta name="page-type" content="place">
   <meta name="page-kind" content="place">
   <meta name="site-kind" content="other">
-  <title>Irresistiblemente Española · Confitería La Española</title>
-  <meta name="description" content="Conocé las masas finas, facturas y tortas de Confitería La Española en General Alvear, Mendoza.">
-  <meta property="og:title" content="Irresistiblemente Española · Confitería La Española">
+  <title>La elegancia tiene sabor · Confitería La Española</title>
+  <meta name="description" content="Conocé las masas finas, facturas y tortas de Confitería La Española, un oficio familiar en General Alvear, Mendoza.">
+  <meta property="og:title" content="La elegancia tiene sabor · Confitería La Española">
   <meta property="og:description" content="Masas finas, facturas y tortas en General Alvear, Mendoza.">
   <meta property="og:image" content="assets/media/bandeja-752.webp">
   <meta name="twitter:card" content="summary_large_image">
@@ -17,27 +18,38 @@
   <link rel="stylesheet" href="assets/motion.css">
   <link rel="stylesheet" href="assets/base.css">
   <link rel="stylesheet" href="assets/hero.css">
+  <link rel="stylesheet" href="assets/site.css">
   <script src="assets/entrance.js"></script>
   <script src="assets/poster.js" defer></script>
+  <script src="assets/site.js" type="module"></script>
+  <script src="assets/landing.js" type="module"></script>
 </head>
 <body>
   <header class="masthead nav">
     <a class="skip-link" href="#contenido">Ir al contenido</a>
     <div class="site-header wrap">
-      <div class="brand">
-        <img src="assets/media/isotipo.webp" width="133" height="118" alt="">
-        <span class="brand__type"><span class="brand__category">Confitería</span><span class="brand__name">La Española</span></span>
-      </div>
-      <p class="header-place">General Alvear, Mendoza</p>
+      {{brand}}
+      <nav class="site-nav" aria-label="Navegación principal" data-nav>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" hidden>
+          Menú <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+        <div class="nav-links" id="menu-principal">
+          <a href="#historia" class="m-link m-link--bare">Historia</a>
+          <a href="#masas-finas" class="m-link m-link--bare">Masas finas</a>
+          <a href="/catalogo" class="m-link m-link--bare">Catálogo</a>
+          <a href="#visita" class="m-link m-link--bare">Visitanos</a>
+        </div>
+      </nav>
+      <p class="header-place">{{place}}</p>
     </div>
   </header>
 
   <main id="contenido" tabindex="-1">
-    <section class="hero poster" data-enter aria-labelledby="titulo">
+    <section id="inicio" class="hero poster" data-enter aria-labelledby="titulo">
       <div class="hero__shell wrap">
         <div class="hero-text poster__inner">
           <div class="poster__stage" data-poster>
-            <h1 id="titulo" class="poster__title" data-enter-whole><span>Irresistiblemente</span> <span class="poster__title-second">Española.</span></h1>
+            <h1 id="titulo" class="poster__title" data-enter-whole><span>La elegancia</span> <span class="poster__title-second">tiene sabor</span></h1>
             <div class="poster__objects hero__art" data-enter-media>
               <div class="poster__piece poster__piece--tray">
                 <img src="assets/media/bandeja.webp" srcset="assets/media/bandeja-752.webp 752w, assets/media/bandeja.webp 1368w" sizes="(max-width: 600px) 90vw, (max-width: 900px) min(90vw, 41rem), min(48vw, 72svh, 45rem)" width="1368" height="912" alt="Imagen conceptual de masas finas variadas servidas en una bandeja de plata" fetchpriority="high">
@@ -47,10 +59,10 @@
           <div class="poster__copy hero-copy">
             <p class="offer hero__lead"><strong>Masas finas, facturas y tortas.</strong> La pastelería de La Española en General Alvear.</p>
             <div class="actions btn-row">
-              <a class="btn btn--primary" href="https://www.instagram.com/confiteria.laespanola/" target="_blank" rel="noopener noreferrer" aria-label="Conocé los productos en Instagram, abre en otra pestaña">
+              <a class="btn btn--primary" href="/catalogo">
                 Conocé los productos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
               </a>
-              <a class="route m-link m-link--bare" href="https://maps.app.goo.gl/1yEevQxCrrtZMCy7A" target="_blank" rel="noopener noreferrer" aria-label="Cómo llegar en Google Maps, abre en otra pestaña">
+              <a class="route m-link m-link--bare" href="{{maps}}" target="_blank" rel="noopener noreferrer" aria-label="Cómo llegar en Google Maps, abre en otra pestaña">
                 Cómo llegar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
               </a>
             </div>
@@ -61,6 +73,156 @@
         </div>
       </div>
     </section>
+
+    <section id="historia" class="chapter story" aria-labelledby="historia-titulo">
+      <div class="wrap story__layout">
+        <div class="story__text">
+          <h2 id="historia-titulo" class="editorial-title">{{history-title}}.</h2>
+          <p class="story__date">{{history-era}}</p>
+          {{history-chapters}}
+        </div>
+        <figure class="story__image" data-scroll-scene>
+          <img class="story__archive" src="/assets/media/editorial/archivo-familiar.webp" srcset="/assets/media/editorial/archivo-familiar-580.webp 580w, /assets/media/editorial/archivo-familiar.webp 720w" sizes="(max-width: 820px) 78vw, 43vw" width="720" height="975" loading="lazy" decoding="async" alt="Fotografía antigua del archivo familiar, junto a la entrada de una casa">
+          <img class="story__present" src="/assets/media/editorial/alvear.webp" srcset="/assets/media/editorial/alvear-280.webp 280w, /assets/media/editorial/alvear-520.webp 520w, /assets/media/editorial/alvear.webp 840w" sizes="(max-width: 820px) 36vw, 22vw" width="840" height="1010" loading="lazy" decoding="async" alt="Canasta de facturas en la vidriera actual de La Española">
+        </figure>
+      </div>
+    </section>
+
+    <section id="masas-finas" class="chapter masses" aria-labelledby="masas-titulo">
+      <div class="wrap masses__layout">
+        <div class="masses__copy">
+          <h2 id="masas-titulo" class="editorial-title"><span class="poster-type">Pequeñas</span> obras de arte.</h2>
+          <p class="chapter-lead">Alfajorcitos, bocados bañados y piezas doradas. En un surtido de masas finas, siempre hay una que querés probar primero.</p>
+          <a class="route editorial-link m-link m-link--bare" href="/catalogo?categoria=masas-finas">Explorá las masas finas {{arrow}}</a>
+        </div>
+        <figure class="masses__frame" data-scroll-scene>
+          <div class="masses__photo">
+            <img src="/assets/media/editorial/masas-surtidas.webp" srcset="/assets/media/editorial/masas-surtidas-600.webp 600w, /assets/media/editorial/masas-surtidas.webp 1280w" sizes="(max-width: 820px) 90vw, 53vw" width="1280" height="960" loading="lazy" decoding="async" alt="Surtido real de masas finas con alfajorcitos, hojaldres y bocados bañados" data-scroll-photo>
+          </div>
+          <img class="masses__piece" src="/assets/media/editorial/masa-dorada.webp" srcset="/assets/media/editorial/masa-dorada-224.webp 224w, /assets/media/editorial/masa-dorada.webp 437w" sizes="(max-width: 820px) 27vw, 18vw" width="410" height="377" loading="lazy" decoding="async" alt="">
+        </figure>
+      </div>
+    </section>
+
+    <section id="facturas" class="chapter chapter--dark pastries" aria-labelledby="facturas-titulo" data-showcase>
+      <div class="wrap pastries__layout">
+        <div class="pastries__copy">
+          <h2 id="facturas-titulo" class="editorial-title"><span class="poster-type">Hay clásicos</span> que nunca pasan de moda.</h2>
+          <p class="chapter-lead">Medialunas doradas, capas de hojaldre y facturas glaseadas. Un clásico de la mesa alvearense, en todas sus formas.</p>
+          <a class="route editorial-link m-link m-link--bare" href="/catalogo?categoria=facturas">Mirá las facturas {{arrow}}</a>
+        </div>
+        <div class="pastries__visual">
+          <figure class="pastries__frame" data-showcase-panel="vitrina" data-scroll-scene>
+            <img src="/assets/media/editorial/facturas-vitrina.webp" srcset="/assets/media/editorial/facturas-vitrina-600.webp 600w, /assets/media/editorial/facturas-vitrina.webp 880w" sizes="(max-width: 820px) 90vw, 46vw" width="880" height="1173" loading="lazy" decoding="async" alt="Bandejas de facturas doradas con capas de hojaldre y distintos centros en la vitrina" data-scroll-photo>
+          </figure>
+          <figure class="pastries__frame" data-showcase-panel="macro" data-scroll-scene hidden>
+            <img src="/assets/media/editorial/facturas-macro.webp" srcset="/assets/media/editorial/facturas-macro-600.webp 600w, /assets/media/editorial/facturas-macro.webp 1000w" sizes="(max-width: 820px) 90vw, 46vw" width="1000" height="1333" loading="lazy" decoding="async" alt="Primer plano de hojaldres brillantes con líneas de glaseado y centros rojos" data-scroll-photo>
+          </figure>
+          <figure class="pastries__frame" data-showcase-panel="medialunas" data-scroll-scene hidden>
+            <img src="/assets/media/editorial/canasta.webp" srcset="/assets/media/editorial/canasta-620.webp 620w, /assets/media/editorial/canasta.webp 960w" sizes="(max-width: 820px) 90vw, 46vw" width="960" height="720" loading="lazy" decoding="async" alt="Medialuna dorada y facturas de distintos pliegues en una canasta" data-scroll-photo>
+          </figure>
+          <div class="showcase-switch" data-showcase-controls role="group" aria-label="Vistas de las facturas" hidden>
+            <button type="button" data-showcase-option="vitrina" aria-pressed="true">La vitrina</button>
+            <button type="button" data-showcase-option="macro" aria-pressed="false">El hojaldre</button>
+            <button type="button" data-showcase-option="medialunas" aria-pressed="false">Medialunas</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="abrir-la-caja" class="chapter unboxing" aria-labelledby="caja-titulo">
+      <div class="wrap unboxing__layout">
+        <div class="unboxing__copy">
+          <h2 id="caja-titulo" class="editorial-title"><span class="poster-type">Abrí</span> la tentación.</h2>
+          <p class="chapter-lead">Levantá la tapa y elegí con qué antojo empezar.</p>
+          <a class="route editorial-link m-link m-link--bare" href="/catalogo">Ir al catálogo {{arrow}}</a>
+          <p class="editorial-note">Packaging conceptual.</p>
+        </div>
+        <a class="box-scene" href="/catalogo" data-open-box aria-label="Abrí la caja de masas finas y entrá al catálogo">
+          <span class="box-package" aria-hidden="true">
+            <span class="box-base">
+              <img class="box-pastries" src="/assets/media/editorial/caja-768.webp" srcset="/assets/media/editorial/caja-460.webp 460w, /assets/media/editorial/caja-768.webp 768w, /assets/media/editorial/caja.webp 1536w" sizes="(max-width: 820px) 69vw, 43vw" width="768" height="683" loading="lazy" decoding="async" alt="">
+            </span>
+            <span class="box-lid">
+              <span class="box-lid__face">
+                <img src="/assets/media/isotipo.webp" width="133" height="118" loading="lazy" alt="">
+                <span class="box-lid__name">La Española</span>
+                <span class="box-lid__label">Masas finas</span>
+              </span>
+            </span>
+          </span>
+          <span class="box-scene__action">Abrí la caja {{arrow}}</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="tortas" class="chapter cakes" aria-labelledby="tortas-titulo">
+      <div class="wrap cakes__layout">
+        <figure class="cakes__photo" data-scroll-scene>
+          <img src="/assets/media/editorial/torta-estudio.webp" srcset="/assets/media/editorial/torta-estudio-640.webp 640w, /assets/media/editorial/torta-estudio.webp 1380w" sizes="(max-width: 820px) 90vw, 52vw" width="1380" height="920" loading="lazy" decoding="async" alt="Torta ilustrativa de cobertura oscura y corte en capas, sobre un pie de plata" data-scroll-photo>
+        </figure>
+        <div class="cakes__copy">
+          <h2 id="tortas-titulo" class="editorial-title">Cada celebración merece algo especial.</h2>
+          <p class="chapter-lead">Tortas y pastelería para compartir alrededor de la mesa.</p>
+          <a class="route editorial-link m-link m-link--bare" href="/catalogo?categoria=tortas">Explorá las tortas {{arrow}}</a>
+          <p class="editorial-note">Imagen ilustrativa.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="relato" class="chapter chapter--dark film" aria-labelledby="relato-titulo">
+      <div class="wrap film__layout">
+        <div class="film__visual" data-scroll-scene>
+          {{film-launch}}
+        </div>
+        <div class="film__copy">
+          <h2 id="relato-titulo" class="editorial-title"><span class="poster-type">De generación</span> en generación.</h2>
+          <p class="chapter-lead">La Española nació con las primeras facturas de un horno de barrio. Escuchá la historia familiar en el video de la confitería.</p>
+          {{film-action}}
+        </div>
+      </div>
+      {{film-dialog}}
+    </section>
+
+    <section id="compartir" class="chapter sharing" aria-labelledby="compartir-titulo">
+      <div class="wrap sharing__layout">
+        <div class="sharing__heading">
+          <h2 id="compartir-titulo" class="editorial-title">El placer <span class="poster-type">de compartir.</span></h2>
+          <a class="route editorial-link m-link m-link--bare" href="{{instagram}}" target="_blank" rel="noopener noreferrer">Seguinos en Instagram {{arrow}}</a>
+        </div>
+        <div class="photo-spread">
+          <figure data-scroll-scene>
+            <img src="/assets/media/editorial/pieza-dorada.webp" srcset="/assets/media/editorial/pieza-dorada-280.webp 280w, /assets/media/editorial/pieza-dorada.webp 650w" sizes="(max-width: 600px) 90vw, 29vw" width="650" height="820" loading="lazy" decoding="async" alt="Una mano sostiene un bocado dorado frente a la gráfica de La Española" data-scroll-photo>
+          </figure>
+          <figure data-scroll-scene>
+            <img src="/assets/media/editorial/canasta.webp" srcset="/assets/media/editorial/canasta-620.webp 620w, /assets/media/editorial/canasta.webp 960w" sizes="(max-width: 600px) 90vw, 29vw" width="960" height="720" loading="lazy" decoding="async" alt="Canasta de facturas variadas para compartir" data-scroll-photo>
+          </figure>
+          <figure data-scroll-scene>
+            <img src="/assets/media/editorial/rollo-azucar.webp" srcset="/assets/media/editorial/rollo-azucar-280.webp 280w, /assets/media/editorial/rollo-azucar.webp 650w" sizes="(max-width: 600px) 90vw, 29vw" width="650" height="720" loading="lazy" decoding="async" alt="Primer plano de un bollo relleno con azúcar impalpable" data-scroll-photo>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="visita" class="chapter visit" aria-labelledby="visita-titulo">
+      <div class="wrap visit__layout">
+        <div class="visit__heading">
+          <h2 id="visita-titulo" class="editorial-title">Tu próximo <span class="poster-type">antojo</span> te espera.</h2>
+          <div class="visit__actions">
+            <a class="btn btn--primary" href="/catalogo">Conocé nuestros productos {{arrow}}</a>
+            <a class="route m-link m-link--bare" href="{{maps}}" target="_blank" rel="noopener noreferrer">Cómo llegar {{arrow}}</a>
+          </div>
+        </div>
+        <div class="visit__info">
+          {{location-brand}}
+          <p class="visit__place">{{place}}, Argentina</p>
+          <h3 id="horarios">Horarios publicados para {{hours-year}}</h3>
+          {{hours}}
+          <a class="route editorial-link m-link m-link--bare" href="{{instagram}}" target="_blank" rel="noopener noreferrer">Visitá nuestro Instagram {{arrow}}</a>
+        </div>
+      </div>
+    </section>
   </main>
+  {{footer}}
 </body>
 </html>

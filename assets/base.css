@@ -14,6 +14,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('type/barlow-condensed-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --porcelain: #f9f9f7;
   --black: #171717;
@@ -144,6 +152,31 @@ main:focus-visible { outline-offset: -2px; }
   text-transform: uppercase;
   text-align: end;
 }
+
+.btn, .route {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.89rem;
+  font-weight: 650;
+  line-height: 1.15;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn {
+  min-height: 3.3rem;
+  border: 1px solid var(--action);
+  padding-inline: 1.05rem 0.9rem;
+  gap: 1.12rem;
+  color: var(--action-ink);
+  background: var(--action);
+}
+
+.btn svg { width: 1rem; height: 1rem; }
+.route { min-height: 2.75rem; }
+.route svg { width: 0.95rem; height: 0.95rem; color: var(--accent); }
 
 .credit {
   min-height: var(--credit-size);

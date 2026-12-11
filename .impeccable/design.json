@@ -35,7 +35,7 @@
                                                               "purpose":  "Nombre de marca en el encabezado."
                                                           },
                                               "display-poster-condensed":  {
-                                                                               "displayName":  "Primera línea de Irresistible",
+                                                                               "displayName":  "Primera línea del titular",
                                                                                "purpose":  "Barlow Condensed en mayúsculas."
                                                                            },
                                               "body":  {
@@ -44,7 +44,7 @@
                                                        },
                                               "display-poster-second":  {
                                                                             "displayName":  "Segunda línea del titular",
-                                                                            "purpose":  "Barlow Condensed a 700 para Española."
+                                                                            "purpose":  "Barlow Condensed a 700 con acabado de plata para Tiene sabor."
                                                                         }
                                           },
                        "shadows":  [

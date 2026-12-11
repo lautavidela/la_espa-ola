@@ -14,15 +14,15 @@ typography:
     fontWeight: 500
   display-poster-condensed:
     fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif"
-    fontSize: "min(12.6cqw, 10.4rem)"
+    fontSize: "min(15.6cqw, 12.5rem)"
     fontWeight: 700
     lineHeight: 0.77
     letterSpacing: "-0.022em"
   display-poster-second:
     fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif"
-    fontSize: "min(16.8cqw, 14rem)"
+    fontSize: "0.92em"
     fontWeight: 700
-    lineHeight: 1.05
+    lineHeight: 0.98
     letterSpacing: "-0.022em"
   body:
     fontFamily: "Manrope, sans-serif"
@@ -65,11 +65,11 @@ El titular tiene escala de afiche y la bandeja diagonal le da protagonismo a las
 
 ## Colors
 
-Porcelana y negro forman la base. Los filetes usan gris claro. El ocre distingue la flecha de ubicación y el foco visible. El acabado de «Española» toma sus grises y su reflejo claro del isotipo. Un borde iluminado y una sombra suave reproducen el relieve del metal.
+Porcelana y negro forman la base. Los filetes usan gris claro. El ocre distingue la flecha de ubicación y el foco visible. El acabado de «tiene sabor» toma sus grises y su reflejo claro del isotipo. Un borde iluminado y una sombra suave reproducen el relieve del metal.
 
 ## Typography
 
-Barlow Condensed a 700 compone «Irresistiblemente» y «Española». Las dos líneas del titular llevan mayúsculas y escalan con el ancho del afiche. Bodoni Moda a 500 compone el nombre de marca. Manrope distingue la ubicación, el texto de apoyo y los accesos.
+Barlow Condensed a 700 compone «La elegancia» y «tiene sabor». Las dos líneas del titular llevan mayúsculas y escalan con el ancho del afiche. Bodoni Moda a 500 compone el nombre de marca. Manrope distingue la ubicación, el texto de apoyo y los accesos.
 
 ## Layout
 
@@ -77,10 +77,12 @@ El contenido se centra dentro de una caja de hasta 81 rem. En escritorio, la ban
 
 ## Elevation & Depth
 
-La bandeja proyecta una sombra difusa que sigue su contorno. Su entrada dura 830 ms. El puntero y el toque desplazan la bandeja y el reflejo de «Española». La preferencia de movimiento reducido deja estático el acabado.
+La bandeja proyecta una sombra difusa que sigue su contorno. Su entrada dura 830 ms. El puntero y el toque desplazan la bandeja y el reflejo de «tiene sabor». La preferencia de movimiento reducido deja estático el acabado.
+
+Al recorrer la landing, las fotos se desplazan dentro de encuadres fijos. En historia y masas finas, el cambio entre planos da profundidad a la composición. En «El placer de compartir», los marcos de la galería tienen la misma proporción y el movimiento ocurre dentro de cada foto.
 
 ## Components
 
 - **Encabezado.** El isotipo, el nombre y la ubicación identifican la confitería desde la primera pantalla.
-- **Acción principal.** «Conocé los productos» abre Instagram. El botón tiene relleno negro, esquinas rectas y una flecha diagonal.
+- **Acción principal.** «Conocé los productos» abre el catálogo. El botón tiene relleno negro, esquinas rectas y una flecha diagonal.
 - **Enlace.** «Cómo llegar» abre el punto del local en Google Maps. El contorno de foco compartido mide 2 px.
